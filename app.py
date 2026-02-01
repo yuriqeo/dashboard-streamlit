@@ -22,3 +22,17 @@ else:
     except FileNotFoundError:
         st.warning("Arquivo de exemplo não encontrado.")
         st.stop
+
+st.sidebar.header("Filtros")
+
+if "Categoria" in df.columns:
+    categorias = df["Categoria"].unique()
+    selecao_categoria = st.sidebar.multiselect(
+        "Selecione a Categoria: ",
+        options = categorias
+        default = categorias    
+    )
+    df_filtrado = df[df["Categoria"].isin(selecao_categoria)]
+else:
+    df_filtrado = df
+    st.sidebar.warning("Coluna 'Categoria' não encontrada no CSV.")
